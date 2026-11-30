@@ -340,6 +340,54 @@ body {
   font-size: 20px;
 }
 
+.p-main__marquee {
+  width: 100vw;
+  overflow: hidden;
+  margin-left: calc(50% - 50vw);
+}
+
+.p-main__marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 25s linear infinite;
+}
+
+.p-main__marqueeGroup {
+  flex: 0 0 100vw;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+.p-main__marqueeImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .p-main__marqueeTrack {
+    animation-duration: 18s;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .p-main__marqueeTrack {
+    animation: none;
+  }
+}
+
 .p-featureProjects__guidance {
   width: 400px;
   flex-shrink: 0;
@@ -667,66 +715,23 @@ body {
 }
 
 
-
-
-
-
-
-
-/* スクロール領域 */
-.p-main__marquee {
-  width: 100vw;
-  overflow: hidden;
-
-  /* 親要素の幅から画面全体に広げる */
-  margin-left: calc(50% - 50vw);
+/* 初期状態：透明にして30px下に配置 */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.0s ease-out, transform 1.0s ease-out;
 }
 
-/* 画像を横一列に並べる */
-.p-main__marqueeTrack {
-  display: flex;
-  width: max-content;
-
-  /* 一定速度で無限スクロール */
-  animation: marqueeScroll 25s linear infinite;
+.delay-1 {
+  transition-delay: 0.2s;
 }
 
-/* 画像1・画像2のグループ */
-.p-main__marqueeGroup {
-  flex: 0 0 100vw;
-  width: 100vw;
-  margin: 0;
-  padding: 0;
+.delay-2 {
+  transition-delay: 0.4s;
 }
 
-/* 画像 */
-.p-main__marqueeImage {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* 無限スクロール */
-@keyframes marqueeScroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* スマートフォン */
-@media (max-width: 768px) {
-  .p-main__marqueeTrack {
-    animation-duration: 18s;
-  }
-}
-
-/* 動きを抑制する設定 */
-@media (prefers-reduced-motion: reduce) {
-  .p-main__marqueeTrack {
-    animation: none;
-  }
+/* 表示状態：不透明にして元の位置へ */
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }

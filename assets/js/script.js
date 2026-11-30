@@ -169,3 +169,23 @@ if (logo) {
 
   }, 2000);
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const targets = document.querySelectorAll(".fade-up");
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      // 画面内に入ったらクラスを付与
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        // 一度アニメーションしたら監視を解除（何度も動かしたい場合はこの行を削除）
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    // 画面の下端から15%ほど入ったタイミングで発火
+    rootMargin: "0px 0px -15% 0px"
+  });
+
+  targets.forEach((target) => observer.observe(target));
+});
