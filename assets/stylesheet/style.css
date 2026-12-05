@@ -29,7 +29,7 @@ body {
 .p-header__wrap {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content:space-around;
   width: 100%;
 }
 
@@ -42,7 +42,7 @@ body {
 .p-header__menuLabel {
   text-decoration: none;
   color: #000;
-  font-size: 17px;
+  font-size: 25px;
 }
 
 .p-header__menuLabel.active {
@@ -115,34 +115,34 @@ body {
 }
 
 .p-left {
-  width: 500px;
+  width: 800Px;
 }
 
 .p-left__upperText {
-  font-size: 28px;
+  font-size: 40px;
   line-height: 1.1;
 }
 
 .p-leftText__lowerText {
-  font-size: 13px;
+  font-size: 20px;
   margin-top: 25px;
   line-height: 1.4;
 }
 
 .p-right {
-  width: 800px;
+  width: 1000px;
   text-align: right;
 }
 
 .p-right__textInner {
-  font-size: 48px;
+  font-size: 65px;
   line-height: 1;
   font-weight: 500;
 }
 
 .p-right__dayArea {
   margin-top: 70px;
-  font-size: 13px;
+  font-size: 18px;
   line-height: 1.4;
 }
 
@@ -167,8 +167,13 @@ body {
 }
 
 .p-main__bodySection {
-  width: 1280px;
-  margin: 0 auto;
+  width: 1500px;
+  margin: 100px auto 0;
+}
+
+.p-main__ourServiceSection {
+  width: 1600px;
+  margin: 100px auto 0;
 }
 
 .p-main__illustration {
@@ -194,11 +199,12 @@ body {
 
 .p-ourStatement__inner {
   display: flex;
-  justify-content: space-between;
+  justify-content:center;
+  gap: 500px
 }
 
 .p-ourStatement__subject {
-  font-size: 120px;
+  font-size: 180px;
   font-weight: 700;
   font-family: serif;
   line-height: 0.9;
@@ -255,13 +261,14 @@ body {
 }
 
 .p-slogan__title {
-  font-size: 36px;
+  font-size: 44px;
   line-height: 1.4;
   font-weight: 700;
 }
 
 .p-slogan__explain {
-  width: 620px;
+  font-size: 25px;
+  width: 800px;
   line-height: 1.4;
   margin-top: 40px;
 }
@@ -270,18 +277,24 @@ body {
   margin-top: 24px;
 }
 
+.p-featureProjects {
+  margin: 100px auto;
+}
+
 .p-featureProjects__upperLayer {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
+  gap: 200px;
 }
 
 .p-featureProjects__subject {
-  font-size: 120px;
+  font-size: 180px;
   font-weight: 700;
   font-family: serif;
   line-height: 0.9;
   color: #292929;
+  flex-shrink: 0;
 }
 
 /* Feature Projects */
@@ -295,8 +308,9 @@ body {
 }
 
 .p-featureProjects__explain {
-  width: 620px;
+  font-size: 25px;
   line-height: 1.4;
+  flex-shrink: 0;
 }
 
 .p-featureProjects__textJapanese {
@@ -310,18 +324,18 @@ body {
 
 .p-featureProjects__contents {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 80px;
+  gap: 350px;
 }
 
 .p-guidance__label {
-  font-size: 20px;
+  font-size: 30px;
   line-height: 1.4;
 }
 
 .p-guidance__title {
-  font-size: 36px;
+  font-size: 45px;
   line-height: 1.4;
   font-weight: 700;
   margin-top: 8px;
@@ -329,6 +343,7 @@ body {
 
 .p-guidance__subTitle {
   margin-top: 24px;
+  font-size: 30px;
 }
 
 .p-more {
@@ -348,7 +363,7 @@ body {
 }
 
 .p-more__text {
-  font-size: 20px;
+  font-size: 30px;
 }
 
 .p-main__marquee {
@@ -400,7 +415,7 @@ body {
 }
 
 .p-featureProjects__guidance {
-  width: 400px;
+  width: 500px;
   flex-shrink: 0;
   display: grid;
   margin-top: 120px;
@@ -424,7 +439,7 @@ body {
 }
 
 .p-featureProjects__image {
-  width: 450px;
+  width: 500px;
   flex-shrink: 0;
 }
 
@@ -485,7 +500,7 @@ body {
 
 .p-main__beltImage {
   width: 100%;
-  height: 300px;
+  height: 400px;
   object-fit: cover;
 }
 
@@ -496,15 +511,17 @@ body {
 
 .p-ourService__upperLayer {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 300px;
 }
 
 .p-ourService__subject {
-  font-size: 120px;
+  font-size: 180px;
   font-weight: 700;
   font-family: serif;
   line-height: 0.9;
   color: #292929;
+  flex-shrink: 0;
 }
 
 /* Our Service */
@@ -523,8 +540,10 @@ body {
 }
 
 .p-ourService__explain {
-  width: 620px;
+  font-size: 25px;
+  width: 1000px;
   line-height: 1.4;
+  flex-shrink: 0;
 }
 
 .p-ourService__textJapanese {
@@ -537,12 +556,20 @@ body {
 
 .p-ourService__contents {
   display: flex;
-  justify-content: space-between;
+  justify-content:flex-start;
   align-items: flex-start;
+  gap: 300px;
+}
+
+.p-ourService__flowchart {
+  width: 500px;
+  height: 600px;
+  object-fit: contain;
 }
 
 .p-ourService__details {
-  width: 620px;
+  width: 645px;
+  flex-shrink: 0;
 }
 
 .p-ourService__shelf {
@@ -556,6 +583,10 @@ body {
   border-bottom: 1px solid #000;
 }
 
+.p-ourService__number {
+  font-size: 25px;
+}
+
 .p-ourService__item {
   width: 510px;
 }
@@ -566,7 +597,7 @@ body {
 
 .p-ourService__titleEn {
   font-family: sans-serif;
-  font-size: 40px;
+  font-size: 50px;
   line-height: 0.9;
 }
 
@@ -588,11 +619,13 @@ body {
 .p-ourService__titleJa {
   font-weight: 700;
   line-height: 1.8;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .p-ourService__mainText {
+  width: 700px;
   margin-top: 24px;
+  font-size: 20px;
 }
 
 .p-ourService__detail {
