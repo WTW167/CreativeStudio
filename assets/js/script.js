@@ -189,3 +189,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   targets.forEach((target) => observer.observe(target));
 });
+
+const scrollBox = document.getElementById('scroll-box');
+const prevBtn = document.getElementById('prevPage');
+const nextBtn = document.getElementById('nextPage');
+
+const step = 570; // 1回押したときの移動量（px）
+
+prevBtn.addEventListener('click', () => {
+  scrollBox.scrollBy({ left: -step, behavior: 'smooth' });
+});
+
+nextBtn.addEventListener('click', () => {
+  scrollBox.scrollBy({ left: step, behavior: 'smooth' });
+});
