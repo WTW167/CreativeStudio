@@ -6,7 +6,6 @@
 *::after {
   padding: 0;
   margin: 0;
-  outline: 1px solid red !important;
 }
 
 body {
@@ -101,7 +100,7 @@ body {
 }
 
 .p-main__fvSection {
-  padding: 0 25px;
+  padding: 0 45px;
 }
 
 .p-mainVisual__inner {
@@ -151,7 +150,7 @@ body {
 }
 
 .p-main__logoSection {
-  margin-top: 32px;
+  margin-top: 60px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -168,11 +167,14 @@ body {
 
 .p-main__bodySection {
   width: 1500px;
-  margin: 100px auto 0;
 }
 
 .p-main__ourServiceSection {
   width: 1600px;
+}
+
+.p-main__bodySection,
+.p-main__ourServiceSection {
   margin: 100px auto 0;
 }
 
@@ -203,7 +205,9 @@ body {
   gap: 500px
 }
 
-.p-ourStatement__subject {
+.p-ourStatement__subject,
+.p-featureProjects__subject,
+.p-ourService__subject {
   font-size: 180px;
   font-weight: 700;
   font-family: serif;
@@ -273,8 +277,36 @@ body {
   margin-top: 40px;
 }
 
-.p-slogan__textJapanese {
+.p-slogan__textJapanese,
+.p-featureProjects__textJapanese,
+.p-ourService__textJapanese {
   margin-top: 24px;
+}
+
+.p-main__marquee {
+  width: 100vw;
+  overflow: hidden;
+  margin-left: calc(50% - 50vw);
+  margin-top: 100px;
+}
+
+.p-main__marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 25s linear infinite;
+}
+
+.p-main__marqueeGroup {
+  flex: 0 0 100vw;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+.p-main__marqueeImage {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .p-featureProjects {
@@ -288,16 +320,11 @@ body {
   gap: 200px;
 }
 
-.p-featureProjects__subject {
-  font-size: 180px;
-  font-weight: 700;
-  font-family: serif;
-  line-height: 0.9;
-  color: #292929;
+.p-featureProjects__subject,
+.p-ourService__subject {
   flex-shrink: 0;
 }
 
-/* Feature Projects */
 .p-featureProjects__subject .fade-up:nth-child(1) {
   transition-delay: 0.5s;
 }
@@ -313,9 +340,7 @@ body {
   flex-shrink: 0;
 }
 
-.p-featureProjects__textJapanese {
-  margin-top: 24px;
-}
+
 
 .p-featureProjects__lowerLayer {
   width: 1050px;
@@ -351,9 +376,11 @@ body {
   margin-top: 66px;
 }
 
-.p-more a {
+.p-more a,
+.p-ourService__detail a,
+.p-journalContents__card a{
   text-decoration: none;
-  color: #000;
+  color:#000;
 }
 
 .p-more__wrap {
@@ -364,31 +391,6 @@ body {
 
 .p-more__text {
   font-size: 30px;
-}
-
-.p-main__marquee {
-  width: 100vw;
-  overflow: hidden;
-  margin-left: calc(50% - 50vw);
-}
-
-.p-main__marqueeTrack {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 25s linear infinite;
-}
-
-.p-main__marqueeGroup {
-  flex: 0 0 100vw;
-  width: 100vw;
-  margin: 0;
-  padding: 0;
-}
-
-.p-main__marqueeImage {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 @keyframes marqueeScroll {
@@ -494,6 +496,10 @@ body {
   margin-top: 90px;
 }
 
+.p-main__belt:nth-last-child(3) {
+  margin-top: 150px;
+}
+
 .p-main__beltInner {
   width: 100%;
 }
@@ -515,14 +521,7 @@ body {
   gap: 300px;
 }
 
-.p-ourService__subject {
-  font-size: 180px;
-  font-weight: 700;
-  font-family: serif;
-  line-height: 0.9;
-  color: #292929;
-  flex-shrink: 0;
-}
+
 
 /* Our Service */
 .p-ourService__subject .fade-up:nth-child(1) {
@@ -634,10 +633,7 @@ body {
   margin-top: 66px;
 }
 
-.p-ourService__detail a {
-  text-decoration: none;
-  color: #000;
-}
+
 
 .p-ourService__detailWrap,
 .p-journalContents__detailWrap {
@@ -651,9 +647,6 @@ body {
 .p-journalContents__detailText {
   font-size: 30px;
 }
-
-
-
 
 .p-main__closingSection {
   width: 1600px;
@@ -718,10 +711,7 @@ body {
   scroll-snap-type: x mandatory; 
 }
 
-.p-journalContents__card a {
-  text-decoration: none;
-  color:#000;
-}
+
 
 .p-journalContents__image {
   width: 540px;
@@ -863,19 +853,11 @@ body {
   display: flex;
 }
 
-.p-footer__dayArea {
-  align-self: flex-end;
-  font-size: 14px;
-}
-
+.p-footer__dayArea,
 .p-footer__copyRight {
   align-self: flex-end;
   font-size: 14px;
 }
-
-/* ========================================
-   Animation
-======================================== */
 
 @keyframes marquee-scroll {
   from {
@@ -887,12 +869,9 @@ body {
   }
 }
 
-/* ========================================
-   Media Query
-======================================== */
-
 @media (prefers-reduced-motion: reduce) {
   .p-marquee__wrap {
     animation: none;
   }
 }
+
