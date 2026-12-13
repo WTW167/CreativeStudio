@@ -202,7 +202,7 @@ body {
 .p-ourStatement__inner {
   display: flex;
   justify-content:center;
-  gap: 500px
+  gap: 100px
 }
 
 .p-ourStatement__subject,
@@ -875,3 +875,57 @@ body {
   }
 }
 
+.p-header__hamburgerMenu {
+  display: none;  
+}
+
+@media screen and (max-width: 900px){
+
+
+.p-header__hamburgerButton {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 24px;
+  width: 30px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1001;
+}
+
+.p-header__hamburgerButton span {
+  width: 100%;
+  height: 2px;
+  background-color: black;
+}
+
+.p-header__hamburgerContent {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background-color: white;
+  z-index: 1000;
+}
+
+.p-header__hamburgerContent ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  list-style: none;
+}
+
+.p-header__hamburgerContent a {
+  font-size: 2rem;
+  color: black;
+  text-decoration: none;
+}
+
+.p-header__hamburgerContent li {
+  list-style: none;
+  margin: 20px 0;
+}
+}

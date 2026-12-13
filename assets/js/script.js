@@ -203,3 +203,90 @@ prevBtn.addEventListener('click', () => {
 nextBtn.addEventListener('click', () => {
   scrollBox.scrollBy({ left: step, behavior: 'smooth' });
 });
+
+// Hamburger Menu
+const hamburgerMenu = document.querySelector(
+  '.js-header__hamburgerMenu'
+);
+
+if (hamburgerMenu) {
+
+  const hamburgerButton = hamburgerMenu.querySelector(
+    '.p-header__hamburgerButton'
+  );
+
+  const hamburgerContent = hamburgerMenu.querySelector(
+    '.p-header__hamburgerContent'
+  );
+
+  const hamburgerLinks = hamburgerContent.querySelectorAll('a');
+
+  // メニューの開閉
+  const toggleMenu = () => {
+
+    const isOpen = hamburgerMenu.classList.toggle('is-open');
+
+    hamburgerButton.setAttribute(
+      'aria-expanded',
+      isOpen
+    );
+
+    hamburgerButton.setAttribute(
+      'aria-label',
+      isOpen ? 'メニューを閉じる' : 'メニューを開く'
+    );
+
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+
+  };
+
+  // ボタンクリック
+  hamburgerButton.addEventListener('click', toggleMenu);
+
+  // メニュー内のリンクをクリックしたら閉じる
+  hamburgerLinks.forEach((link) => {
+
+    link.addEventListener('click', () => {
+
+      hamburgerMenu.classList.remove('is-open');
+
+      hamburgerButton.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      hamburgerButton.setAttribute(
+        'aria-label',
+        'メニューを開く'
+      );
+
+      document.body.style.overflow = '';
+
+    });
+
+  });
+
+  // Escapeキーで閉じる
+  document.addEventListener('keydown', (event) => {
+
+    if (event.key === 'Escape') {
+
+      hamburgerMenu.classList.remove('is-open');
+
+      hamburgerButton.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      hamburgerButton.setAttribute(
+        'aria-label',
+        'メニューを開く'
+      );
+
+      document.body.style.overflow = '';
+
+    }
+
+  });
+
+}
