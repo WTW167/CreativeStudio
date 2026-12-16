@@ -175,10 +175,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach((entry) => {
-      // 画面内に入ったらクラスを付与
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
-        // 一度アニメーションしたら監視を解除（何度も動かしたい場合はこの行を削除）
         obs.unobserve(entry.target);
       }
     });
@@ -194,7 +192,7 @@ const scrollBox = document.getElementById('scroll-box');
 const prevBtn = document.getElementById('prevPage');
 const nextBtn = document.getElementById('nextPage');
 
-const step = 570;
+const step = 366;
 
 prevBtn.addEventListener('click', () => {
   scrollBox.scrollBy({ left: -step, behavior: 'smooth' });
