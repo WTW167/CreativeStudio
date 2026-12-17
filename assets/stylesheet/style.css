@@ -233,15 +233,14 @@ body{
 
 .p-ourStatement__inner{
   display:flex;
-  justify-content:space-between;
+  justify-content:center;
   align-items:center;
-  gap:60px;
-  max-width:850px;
+  gap: 150px;
   margin:0 auto;
 }
 
 .p-ourStatement__subject{
-  font-size: clamp(60px, 7vw, 120px);
+  font-size: 75px;
   font-weight: 700;
   font-family: serif;
   line-height: 0.9;
@@ -253,7 +252,7 @@ body{
 
 .p-featureProjects__subject,
 .p-ourService__subject {
-  font-size: clamp(60px, 7vw, 120px);
+  font-size: 75px;
   font-weight: 700;
   font-family: serif;
   line-height: 0.9;
@@ -562,7 +561,6 @@ body{
 
 .p-main__closingSection {
   width: 1280px;
-  margin: 118px auto 0;
 }
 
 .p-ourService {
@@ -570,12 +568,11 @@ body{
 }
 
 .p-ourService__upperLayer {
-  max-width:1200px;
-  margin:0 auto;  
   display: flex;
-  justify-content:space-between;
-  flex-direction:row;
-  gap: 80px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: row;
+  gap: 180px;
 }
 
 .p-ourService__subject .fade-up:nth-child(1) {
@@ -608,15 +605,23 @@ body{
 }
 
 .p-ourService__contents {
-  display: flex;
-  justify-content:space-between;
-  align-items: flex-start;
-  gap: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.p-ourService__image {
+  width: 400px;
+  flex-shrink: 0;
 }
 
 .p-ourService__flowchart {
-  width: 100%;
-  max-width: 400px;
+  display: block;
+  width: 400px;
   height: auto;
   object-fit: contain;
 }
@@ -690,7 +695,7 @@ body{
 }
 
 .p-journalContents {
-  margin: 0 100px;
+  margin: 110px 95px 0;
 }
 
 .p-journalContents__detailWrap {
@@ -753,7 +758,7 @@ body{
 }
 
 .p-journalContents__item {
-  overflow-x: scroll;
+  overflow-x: hidden;
 }
 
 .p-journalContents__post {
@@ -1018,6 +1023,17 @@ body{
 
   .p-slogan__explain{
       font-size:16px;
+  }
+
+  .p-ourService__image {
+    width: 100%;
+    flex-shrink: 1;
+  }
+
+  .p-ourService__flowchart {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
   }
 
 }
