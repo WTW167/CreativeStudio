@@ -608,10 +608,7 @@ body{
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    gap: 80px;
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
+    gap: 40px;
 }
 
 .p-ourService__image {
