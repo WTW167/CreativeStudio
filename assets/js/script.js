@@ -192,7 +192,7 @@ const scrollBox = document.getElementById('scroll-box');
 const prevBtn = document.getElementById('prevPage');
 const nextBtn = document.getElementById('nextPage');
 
-const step = 366;
+const step = 368;
 
 prevBtn.addEventListener('click', () => {
   scrollBox.scrollBy({ left: -step, behavior: 'smooth' });
@@ -288,3 +288,61 @@ if (hamburgerMenu) {
   });
 
 }
+
+// PCレイアウトの基準幅
+const baseWidth = 1600;
+
+function updatePageScale() {
+
+  const page = document.querySelector(".l-page");
+
+  if (!page) return;
+
+  const windowWidth = window.innerWidth;
+
+  // 画面幅いっぱいに広げる要素
+  const fullWidthElements = document.querySelectorAll(
+    ".p-main__belt, .p-main__illustration"
+  );
+
+  // 768px以下はスマートフォン表示
+  if (windowWidth <= 768) {
+
+    page.style.zoom = "1";
+
+    fullWidthElements.forEach((element) => {
+      element.style.width = "";
+      element.style.marginLeft = "";
+      element.style.marginRight = "";
+    });
+
+    return;
+  }
+
+  // PCレイアウト全体の縮小率
+  const scale = Math.min(windowWidth / baseWidth, 1);
+
+  page.style.zoom = scale;
+
+  // zoom後の表示幅が画面幅と一致するように計算
+  const fullWidth = windowWidth / scale;
+
+  // 1600pxの中央から左右へ広げる
+  const offset = (baseWidth - fullWidth) / 2;
+
+  fullWidthElements.forEach((element) => {
+
+    element.style.width = `${fullWidth}px`;
+
+    element.style.marginLeft = `${offset}px`;
+
+    element.style.marginRight = "0";
+
+  });
+}
+
+// 初期実行
+updatePageScale();
+
+// 画面幅変更時に再計算
+window.addEventListener("resize", updatePageScale);

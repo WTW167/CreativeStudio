@@ -10,6 +10,11 @@
 
 }
 
+.l-page {
+    width: 1600px;
+    margin: 0 auto;
+}
+
 body {
   background-color: #f5f5f5;
 }
@@ -34,7 +39,7 @@ body{
   display: flex;
   align-items: center;
   justify-content:center;
-  gap:80px;
+  gap:200px;
   width: 100%;
 }
 
@@ -145,13 +150,12 @@ body{
 }
 
 .p-right {
-  width: 100%;
-  max-width: 700px;
+  width: 600px;
   text-align: right;
 }
 
 .p-right__textInner {
-  font-size: 30px;
+  font-size: 40px;
   line-height: 1;
   font-weight: 500;
 }
@@ -556,16 +560,12 @@ body{
 
 .p-main__beltImage {
   width: 100%;
-  height: 200px;
+  height: 250px;
   object-fit: cover;
 }
 
-.p-main__closingSection {
-  width: 1280px;
-}
-
 .p-ourService {
-  margin: 0 190px;
+  margin: 0 225px;
 }
 
 .p-ourService__upperLayer {
@@ -625,9 +625,10 @@ body{
 }
 
 .p-ourService__details {
-  width: 100%;
-  max-width: 480px;
+  width: 475px;
+  max-width: 100%;
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .p-ourService__shelf {
@@ -664,7 +665,7 @@ body{
 }
 
 .p-ourService__underline--green {
-  width: 158px;
+  width: 112px;
   height: 30px;
 }
 
@@ -689,11 +690,17 @@ body{
 .p-ourService__detail {
   display: flex;
   justify-content: flex-end;
-  margin-top: 66px;
+  align-items: center;
+  width: 100%;
+  margin-top: 40px;
+  margin-left: 0;
+  box-sizing: border-box;
 }
 
 .p-journalContents {
-  margin: 110px 95px 0;
+  width: 1065px;
+  max-width: none;
+  margin: 110px auto 0;
 }
 
 .p-journalContents__detailWrap {
@@ -933,7 +940,7 @@ body{
   display: none;  
 }
 
-@media screen and (max-width: 900px){
+@media screen and (max-width: 768px){
 
 
 .p-header__hamburgerButton {
@@ -986,6 +993,12 @@ body{
 
 @media screen and (max-width:768px){
 
+  .l-page {
+    width: 100%;
+    margin: 0 auto;
+    zoom: 1;
+    }
+
   .p-ourStatement__inner,
   .p-featureProjects__upperLayer,
   .p-featureProjects__contents,
@@ -1033,5 +1046,26 @@ body{
     max-width: 400px;
     height: auto;
   }
+
+  .p-journalContents {
+    width: 100%;
+    max-width: 100%;
+    margin: 60px auto 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .p-main__belt,
+  .p-main__illustration {
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+  }
+
+  .p-main__beltImage,
+  .p-illustrationImage {
+      width: 100%;
+  }
+
 
 }
