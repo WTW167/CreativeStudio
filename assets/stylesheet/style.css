@@ -1094,13 +1094,21 @@ body{
   .p-header__mediaBox {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     width: 220px;
     color: #fff;
   }
 
+  .p-header__dayArea,
   .p-header__dayAreaTime {
     display: flex;
+    justify-content: space-between;
+  }
+
+  .p-header__dayAreaTime,
+  .p-header__socialMediaText,
+  .p-header__socialMediaAddress,
+  .p-header__copyRightText {
+    font-size: 10px;
   }
 
   body.is-menuOpen {
