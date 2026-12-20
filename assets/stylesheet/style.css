@@ -1109,6 +1109,7 @@ body{
   .p-header__socialMediaAddress,
   .p-header__copyRightText {
     font-size: 10px;
+    text-decoration: none;
   }
 
   body.is-menuOpen {
