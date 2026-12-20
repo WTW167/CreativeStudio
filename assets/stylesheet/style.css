@@ -958,21 +958,44 @@ body{
 @media screen and (max-width: 768px) {
 
   .p-header__menu,
-  .p-header__marquee {
+  .p-header__marquee,
+  .p-header__logo {
     display: none;
+  }
+
+  .l-page {
+    width: 100%;
+  }
+
+  .p-header__hamburgerLogo img {
+    width: 100px;
+    height: 100%;
+  }
+
+  .p-header__hamburgerLogo {
+    flex-shrink: 0;
+  }
+
+  .p-header__hamburgerMenuBox {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
   }
 
   .p-header__hamburgerMenu {
     display: block;
+    width: 100%;
   }
 
   .p-header__hamburgerWrap {
     position: fixed;
-    top: 10px;
-    right: 20px;
+    top: 30px;
+    left: 40px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    width: calc(100% - 80px);
     z-index: 1002;
   }
 
@@ -1013,13 +1036,11 @@ body{
       transform 0.3s ease;
   }
 
-  /* 1本目：×の上側 */
   .p-header__menuButton.is-active
   .p-header__menuButton--line:nth-child(1) {
     transform: translateY(5px) rotate(45deg);
   }
 
-  /* 2本目：×の下側 */
   .p-header__menuButton.is-active
   .p-header__menuButton--line:nth-child(2) {
     transform: translateY(-5px) rotate(-45deg);
@@ -1080,6 +1101,10 @@ body{
     width: 100%;
     color: #fff;
     text-align: left;
+  }
+
+  .p-hamburgerImage__arrow {
+    filter: invert(1);
   }
 
   .p-header__media {
