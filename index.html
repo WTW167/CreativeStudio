@@ -87,85 +87,130 @@
           </a>
         </div>
 
-        <nav class="p-header__hamburgerMenu js-header__hamburgerMenu">
-            <div class="p-header__hamburgerWrap">
-              <div class="p-header__hamburgerlabel">MENU</div>
-                <button
-                  type="button"
-                  class="p-header__hamburgerButton"
-                  aria-label="メニューを開く"
-                  aria-expanded="false"
-                  aria-controls="mobile-menu"
-                >
-                  <span></span>
-                  <span></span>
-                </button>
-            </div>   
 
+<nav class="p-header__hamburgerMenu js-header__hamburgerMenu">
 
-            <div class="p-header__hamburgerContent" id="mobile-menu" >
+  <div class="p-header__hamburgerWrap">
 
-              <ul class="p-header__mobileMenuList">
+    <div class="p-header__hamburgerlabel">
+      MENU
+    </div>
 
-                <li class="p-header__hamburgerBox">
-                  <a href="./index.html" class="c-link">
-                    <div class="p-header__hamburgerItem">
-                      <div class="p-header__hamburgerText">Home</div>
-                      <div class="p-header__hamburgerImage">
-                        <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
-                      </div>
+    <button
+      type="button"
+      class="p-header__menuButton js-header__menuButton"
+      aria-label="メニューを開く"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="p-header__menuButton--line"></span>
+      <span class="p-header__menuButton--line"></span>
+    </button>
+
+  </div>
+
+  <div class="p-header__hamburgerContent" id="mobile-menu">
+
+    <ul class="p-header__mobileMenuList">
+        <li class="p-header__hamburgerBox">
+          <a href="./index.html" class="c-link">
+            <div class="p-header__hamburgerItem">
+              <div class="p-header__hamburgerText">Home</div>
+              <div class="p-header__hamburgerImage">
+                <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
+              </div>
+            </div>
+          </a>
+        </li>
+
+        <li class="p-header__hamburgerBox">
+          <a href="./index.html" class="c-link">
+            <div class="p-header__hamburgerItem">
+              <div class="p-header__hamburgerText">About</div>
+              <div class="p-header__hamburgerImage">
+                <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
+              </div>
+            </div> 
+          </a>
+        </li>
+
+        <li class="p-header__hamburgerBox">
+          <a href="./index.html" class="c-link">
+            <div class="p-header__hamburgerItem">
+              <div class="p-header__hamburgerText">Service</div>
+              <div class="p-header__hamburgerImage">
+                <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
+              </div>
+            </div>  
+          </a>
+        </li>
+
+        <li class="p-header__hamburgerBox">
+          <a href="./index.html" class="c-link">
+            <div class="p-header__hamburgerItem">
+              <div class="p-header__hamburgerText">Project</div>
+              <div class="p-header__hamburgerImage">
+                <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
+              </div>
+            </div>
+          </a>
+        </li>            
+
+        <li class="p-header__hamburgerBox">
+          <a href="./index.html" class="c-link">
+            <div class="p-header__hamburgerItem">
+              <div class="p-header__hamburgerText">Magazine</div>
+              <div class="p-header__hamburgerImage">
+                <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
+              </div>
+            </div>
+          </a>
+        </li> 
+      </ul>
+     
+
+        <div class="p-header__media">
+          <div class="p-header__mediaBox">
+            <div class="p-header__socialMedia">
+              <div class="p-header__socialMediaItem">
+                <div class="p-header__socialMediaText">
+                  Social media
+                </div>
+              </div>
+            </div>
+
+              <!-- Day Area -->
+              <div class="p-header__dayArea">
+                <div class="p-header__dayAreaTime">
+                  <span class="p-dayAria__timeClock"></span>
+                  <div class="p-header__dayAreaItem">
+                    <div class="p-header__dayAreaText">
+                      , Tokyo Japan
                     </div>
-                  </a>
-                </li>
+                  </div>
+                </div>
 
-                <li class="p-header__hamburgerBox">
-                  <a href="./index.html" class="c-link">
-                    <div class="p-header__hamburgerItem">
-                      <div class="p-header__hamburgerText">About</div>
-                      <div class="p-header__hamburgerImage">
-                        <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
-                      </div>
-                    </div> 
-                  </a>
-                </li>
-
-                <li class="p-header__hamburgerBox">
-                  <a href="./index.html" class="c-link">
-                    <div class="p-header__hamburgerItem">
-                      <div class="p-header__hamburgerText">Service</div>
-                      <div class="p-header__hamburgerImage">
-                        <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
-                      </div>
-                    </div>  
-                  </a>
-                </li>
-
-                <li class="p-header__hamburgerBox">
-                  <a href="./index.html" class="c-link">
-                    <div class="p-header__hamburgerItem">
-                      <div class="p-header__hamburgerText">Project</div>
-                      <div class="p-header__hamburgerImage">
-                        <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
-                      </div>
+                <div class="p-header__copyRight">
+                  <div class="p-header__copyRightItem">
+                    <div class="p-header__copyRightText">
+                      © CreativeStudio inc.
                     </div>
-                  </a>
-                </li>            
+                  </div>
+                </div>
+              </div>
+            </div>  
+        </div>    
 
-                <li class="p-header__hamburgerBox">
-                  <a href="./index.html" class="c-link">
-                    <div class="p-header__hamburgerItem">
-                      <div class="p-header__hamburgerText">Magazine</div>
-                      <div class="p-header__hamburgerImage">
-                        <img class="p-hamburgerImage__arrow" src="./assets/image/右矢印.png">
-                      </div>
-                    </div>
-                  </a>
-                </li>    
+        <div class="p-header__wrap">      
+          <a class="p-header__logo" href="./index.html">
+            <img src="./assets/image/logo.png" alt="サイトロゴ" width="200" height="50">
+          </a>
+        </div>  
 
-            </ul>
-          </div> 
-      </nav>
 
+  </div>
+
+</nav>
 
       </div>
     </section>

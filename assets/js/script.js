@@ -203,91 +203,58 @@ nextBtn.addEventListener('click', () => {
 });
 
 // Hamburger Menu
-const hamburgerMenu = document.querySelector(
-  '.js-header__hamburgerMenu'
+
+// Hamburger Menu
+
+const menuButton = document.querySelector(
+  '.js-header__menuButton'
 );
 
-if (hamburgerMenu) {
+const hamburgerContent = document.querySelector(
+  '.p-header__hamburgerContent'
+);
 
-  const hamburgerButton = hamburgerMenu.querySelector(
-    '.p-header__hamburgerButton'
-  );
+if (menuButton && hamburgerContent) {
 
-  const hamburgerContent = hamburgerMenu.querySelector(
-    '.p-header__hamburgerContent'
-  );
+  // メニューの開閉処理
+  const closeMenu = () => {
+    menuButton.classList.remove('is-active');
+    hamburgerContent.classList.remove('is-active');
 
-  const hamburgerLinks = hamburgerContent.querySelectorAll('a');
-
-  // メニューの開閉
-  const toggleMenu = () => {
-
-    const isOpen = hamburgerMenu.classList.toggle('is-open');
-
-    hamburgerButton.setAttribute(
-      'aria-expanded',
-      isOpen
-    );
-
-    hamburgerButton.setAttribute(
-      'aria-label',
-      isOpen ? 'メニューを閉じる' : 'メニューを開く'
-    );
-
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-
+    // 背景側のスクロールを解除
+    document.body.classList.remove('is-menuOpen');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'メニューを開く');
   };
 
-  // ボタンクリック
-  hamburgerButton.addEventListener('click', toggleMenu);
+  menuButton.addEventListener('click', () => {
 
-  // メニュー内のリンクをクリックしたら閉じる
-  hamburgerLinks.forEach((link) => {
+    const isActive = menuButton.classList.toggle('is-active');
 
-    link.addEventListener('click', () => {
+    hamburgerContent.classList.toggle('is-active', isActive);
 
-      hamburgerMenu.classList.remove('is-open');
+    // メニュー展開中は背景側のスクロールを禁止
+    document.body.classList.toggle('is-menuOpen', isActive);
 
-      hamburgerButton.setAttribute(
-        'aria-expanded',
-        'false'
-      );
+    menuButton.setAttribute('aria-expanded', isActive);
 
-      hamburgerButton.setAttribute(
-        'aria-label',
-        'メニューを開く'
-      );
-
-      document.body.style.overflow = '';
-
-    });
+    menuButton.setAttribute(
+      'aria-label',
+      isActive ? 'メニューを閉じる' : 'メニューを開く'
+    );
 
   });
 
-  // Escapeキーで閉じる
+  // Escapeキーでメニューを閉じる
   document.addEventListener('keydown', (event) => {
-
     if (event.key === 'Escape') {
-
-      hamburgerMenu.classList.remove('is-open');
-
-      hamburgerButton.setAttribute(
-        'aria-expanded',
-        'false'
-      );
-
-      hamburgerButton.setAttribute(
-        'aria-label',
-        'メニューを開く'
-      );
-
-      document.body.style.overflow = '';
-
+      closeMenu();
     }
 
   });
 
 }
+
 
 // PCレイアウトの基準幅
 const baseWidth = 1600;
@@ -346,3 +313,5 @@ updatePageScale();
 
 // 画面幅変更時に再計算
 window.addEventListener("resize", updatePageScale);
+
+
