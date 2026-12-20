@@ -1110,6 +1110,7 @@ body{
   .p-header__copyRightText {
     font-size: 10px;
     text-decoration: none;
+    color: #fff;
   }
 
   body.is-menuOpen {
