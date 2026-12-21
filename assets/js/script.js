@@ -204,8 +204,6 @@ nextBtn.addEventListener('click', () => {
 
 // Hamburger Menu
 
-// Hamburger Menu
-
 const menuButton = document.querySelector(
   '.js-header__menuButton'
 );
@@ -315,3 +313,48 @@ updatePageScale();
 window.addEventListener("resize", updatePageScale);
 
 
+/* =====================================
+   FV Responsive Scaling
+===================================== */
+
+function updateFVScale() {
+
+  const fvSection = document.querySelector(
+    ".p-main__fvSection"
+  );
+
+  const logoSection = document.querySelector(
+    ".p-main__logoSection"
+  );
+
+  if (!fvSection || !logoSection) return;
+
+  const baseWidth = 768;
+
+  const viewportWidth =
+    document.documentElement.clientWidth;
+
+  /* PC表示 */
+  if (viewportWidth > 768) {
+
+    fvSection.style.zoom = "";
+    logoSection.style.zoom = "";
+
+    return;
+  }
+
+  /* 768px以下の縮小率 */
+  const scale = viewportWidth / baseWidth;
+
+  /* FVとロゴを同じ割合で縮小 */
+  fvSection.style.zoom = String(scale);
+
+  logoSection.style.zoom = String(scale);
+
+}
+
+/* 初期実行 */
+updateFVScale();
+
+/* 画面幅変更時 */
+window.addEventListener("resize", updateFVScale);
