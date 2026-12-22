@@ -964,9 +964,10 @@ body{
   }
 
   .l-page {
-    width: 100%;
-    margin: 0 auto;
-    zoom: 1;
+    width: 768px;
+    flex: 0 0 768px;
+    margin: 0;
+    zoom: calc(100vw / 768px);
   }
 
   .l-main {
@@ -988,8 +989,8 @@ body{
   }
 
   .p-mainVisual {
-      width: 100%;
-      height: 100%;
+    width: 100%;
+    height: 100%;
   }
 
   .p-mainVisual__inner {
@@ -1248,12 +1249,6 @@ body{
   overflow: hidden;
   }
 
-  .l-page {
-    width: 100%;
-    margin: 0 auto;
-    zoom: 1;
-  }
-
   .p-ourService {
     margin: 0 100px;;
   } 
@@ -1268,14 +1263,15 @@ body{
     gap:40px;
   }
 
-  .p-ourStatement__subject,
-  .p-featureProjects__subject,
-  .p-ourService__subject{
+  .p-ourStatement,
+  .p-featureProjects,
+  .p-ourService {
     width: 100%;
-    height: auto;
-    font-size: 60px;
-    line-height: 0.9;
-  }  
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
 
   .p-featureProjects__guidance {
     margin-top: 0; 
@@ -1339,5 +1335,138 @@ body{
   .p-main__belt:nth-child(5) {
     margin-top: 10px;
   }
+
+  .p-ourStatement,
+  .p-featureProjects,
+  .p-ourService {
+    width: 768px;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  .p-ourStatement__inner,
+  .p-featureProjects__upperLayer,
+  .p-ourService__upperLayer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }  
   
+  .p-ourStatement__slogan,
+  .p-slogan__explain,
+  .p-featureProjects__explain,
+  .p-ourService__explain {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .p-slogan__textEnglish,
+  .p-slogan__textJapanese,
+  .p-featureProjects__textEnglish,
+  .p-featureProjects__textJapanese,
+  .p-ourService__textEnglish,
+  .p-ourService__textJapanese {
+    white-space: nowrap;
+    font-size: clamp(11px, 2.2vw, 16px);
+  }
+
+  .p-footer__lowerInner {
+    display: block;
+    margin:0 100px;
+  }
+
+  .p-footer__contactText, 
+  .p-footer__locationText, 
+  .p-footer__socialMediaText {
+    font-size: 13px;
+  }
+
+  .p-footer__contactAddress, 
+  .p-footer__locationAddress, 
+  .p-footer__socialMediaAddress, 
+  .p-footer__dayAreaTime, 
+  .p-footer__dayAreaText {
+    font-size: 11px;
+    display: block;
+  }
+
+  .p-footer__emailText {
+    font-size: 40px;
+  }
+
+  .p-footer__copyRightText {
+    display: block;
+    font-size: 11px;
+    margin-top: 25px;
+  } 
+
+  .p-footer__contact,
+  .p-footer__location,
+  .p-footer__socialMedia {
+    margin-bottom: 20px;
+  }
+
+  .p-footer__copyRight {
+    text-align: right;
+  }
+ 
+  .p-main__bodySection,
+  .p-main__ourServiceSection {
+    width: 100%;
+    max-width: 100%;
+    margin: 60px auto 0;
+  }
+
+  .p-ourStatement,
+  .p-featureProjects,
+  .p-ourService {
+    zoom: normal;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 28px; 
+    box-sizing: border-box;
+  }
+
+  .p-ourStatement__inner,
+  .p-featureProjects__wrap,
+  .p-ourService__wrap,
+  .p-featureProjects__upperLayer,
+  .p-featureProjects__lowerLayer,
+  .p-featureProjects__contents,
+  .p-ourService__upperLayer,
+  .p-ourService__lowerLayer,
+  .p-ourService__contents {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    min-width: 0;
+  }
+
+  .p-ourStatement__slogan,
+  .p-slogan__explain,
+  .p-featureProjects__explain,
+  .p-ourService__explain,
+  .p-ourService__details,
+  .p-ourService__mainText,
+  .p-ourService__item {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* 見出しのflex-shrinkによるはみ出し防止 */
+  .p-ourStatement__subject,
+  .p-featureProjects__subject,
+  .p-ourService__subject {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    flex-shrink: 1;
+  }
 }
+

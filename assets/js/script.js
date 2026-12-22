@@ -358,3 +358,38 @@ updateFVScale();
 
 /* 画面幅変更時 */
 window.addEventListener("resize", updateFVScale);
+
+/* =====================================
+   Responsive Section Scaling
+===================================== */
+
+function updateSectionScale() {
+
+  const sections = document.querySelectorAll(
+    ".p-ourStatement, .p-featureProjects, .p-ourService"
+  );
+
+  const baseWidth = 768;
+  const windowWidth = document.documentElement.clientWidth;
+
+  sections.forEach((section) => {
+
+    // PC表示
+    if (windowWidth > 768) {
+      section.style.zoom = "";
+      return;
+    }
+
+    // 768px以下の縮小率
+    const fullWidth = windowWidth / scale;
+    section.style.zoom = String(scale);
+
+  });
+
+}
+
+// 初期実行
+updateSectionScale();
+
+// 画面幅変更時
+window.addEventListener("resize", updateSectionScale);
