@@ -1263,16 +1263,6 @@ body{
     gap:40px;
   }
 
-  .p-ourStatement,
-  .p-featureProjects,
-  .p-ourService {
-    width: 100%;
-    max-width: 768px;
-    margin: 0 auto;
-    padding: 0 24px;
-    box-sizing: border-box;
-  }
-
   .p-featureProjects__guidance {
     margin-top: 0; 
   }  
@@ -1290,7 +1280,7 @@ body{
   }
 
   .p-slogan__title{
-    font-size:30px;
+    font-size:20px;
   }
 
   .p-slogan__explain{
@@ -1304,7 +1294,7 @@ body{
 
   .p-ourService__flowchart {
     width: 100%;
-    max-width: 400px;
+    max-width: 300px;
     height: auto;
   }
 
@@ -1334,16 +1324,6 @@ body{
 
   .p-main__belt:nth-child(5) {
     margin-top: 10px;
-  }
-
-  .p-ourStatement,
-  .p-featureProjects,
-  .p-ourService {
-    width: 768px;
-    max-width: none;
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
   }
 
   .p-ourStatement__inner,
@@ -1420,17 +1400,6 @@ body{
     margin: 60px auto 0;
   }
 
-  .p-ourStatement,
-  .p-featureProjects,
-  .p-ourService {
-    zoom: normal;
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 0 28px; 
-    box-sizing: border-box;
-  }
-
   .p-ourStatement__inner,
   .p-featureProjects__wrap,
   .p-ourService__wrap,
@@ -1467,6 +1436,96 @@ body{
     max-width: 100%;
     height: auto;
     flex-shrink: 1;
+    font-size: 50px;
   }
+
+  .l-page {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    margin: 0 auto;
+    zoom: 1;
+  }
+
+  .p-main__bodySection,
+  .p-main__ourServiceSection {
+    width: 100%;
+    max-width: 100%;
+    margin: 48px auto 0;
+  }
+
+  .l-page .p-ourStatement,
+  .l-page .p-featureProjects,
+  .l-page .p-ourService {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+  }
+
+  /* 720px固定などの子要素を解除 */
+  .l-page .p-ourStatement__slogan,
+  .l-page .p-slogan__explain,
+  .l-page .p-featureProjects__upperLayer,
+  .l-page .p-featureProjects__lowerLayer,
+  .l-page .p-featureProjects__contents,
+  .l-page .p-featureProjects__explain,
+  .l-page .p-ourService__upperLayer,
+  .l-page .p-ourService__lowerLayer,
+  .l-page .p-ourService__contents,
+  .l-page .p-ourService__explain,
+  .l-page .p-ourService__details,
+  .l-page .p-ourService__mainText,
+  .l-page .p-ourService__item {
+    width: 100%;
+    max-width: 350px;
+    min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .l-page .p-ourStatement__inner,
+  .l-page .p-featureProjects__wrap,
+  .l-page .p-ourService__wrap {
+    width: 100%;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* 改行させずに縮めたいテキストははみ出し防止もセットにする */
+  .l-page .p-slogan__textEnglish,
+  .l-page .p-slogan__textJapanese,
+  .l-page .p-featureProjects__textEnglish,
+  .l-page .p-featureProjects__textJapanese,
+  .l-page .p-ourService__textEnglish,
+  .l-page .p-ourService__textJapanese {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+
+  .p-more__text{
+    font-size: 11px;
+  }
+
+  .p-guidance__label {
+    font-size: 13px;
+  }
+
+  .p-guidance__subTitle  {
+    font-size: 11px;
+  }
+
+    .p-ourStatement__subject .fade-up,
+    .p-featureProjects__subject .fade-up,
+    .p-ourService__subject .fade-up {
+        margin-left: 0;
+    }
+  
+
 }
 

@@ -318,39 +318,34 @@ window.addEventListener("resize", updatePageScale);
 ===================================== */
 
 function updateFVScale() {
-
-  const fvSection = document.querySelector(
-    ".p-main__fvSection"
-  );
-
-  const logoSection = document.querySelector(
-    ".p-main__logoSection"
-  );
+  const fvSection = document.querySelector(".p-main__fvSection");
+  const logoSection = document.querySelector(".p-main__logoSection");
 
   if (!fvSection || !logoSection) return;
 
   const baseWidth = 768;
+  const viewportWidth = document.documentElement.clientWidth;
 
-  const viewportWidth =
-    document.documentElement.clientWidth;
+  // ロゴはCSS側で比率維持縮小させるためzoomを解除
+  logoSection.style.zoom = "";
 
-  /* PC表示 */
   if (viewportWidth > 768) {
-
     fvSection.style.zoom = "";
-    logoSection.style.zoom = "";
-
     return;
   }
 
-  /* 768px以下の縮小率 */
   const scale = viewportWidth / baseWidth;
-
-  /* FVとロゴを同じ割合で縮小 */
   fvSection.style.zoom = String(scale);
+}
 
-  logoSection.style.zoom = String(scale);
+function updateSectionScale() {
+  const sections = document.querySelectorAll(
+    ".p-ourStatement, .p-featureProjects, .p-ourService"
+  );
 
+  sections.forEach((section) => {
+    section.style.zoom = "";
+  });
 }
 
 /* 初期実行 */
@@ -362,30 +357,15 @@ window.addEventListener("resize", updateFVScale);
 /* =====================================
    Responsive Section Scaling
 ===================================== */
-
 function updateSectionScale() {
-
   const sections = document.querySelectorAll(
     ".p-ourStatement, .p-featureProjects, .p-ourService"
   );
 
-  const baseWidth = 768;
-  const windowWidth = document.documentElement.clientWidth;
-
+  // セクション個別の zoom は中央配置（margin: 0 auto）やはみ出しの原因になるため解除
   sections.forEach((section) => {
-
-    // PC表示
-    if (windowWidth > 768) {
-      section.style.zoom = "";
-      return;
-    }
-
-    // 768px以下の縮小率
-    const fullWidth = windowWidth / scale;
-    section.style.zoom = String(scale);
-
+    section.style.zoom = "";
   });
-
 }
 
 // 初期実行
