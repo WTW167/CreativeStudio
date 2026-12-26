@@ -338,15 +338,6 @@ function updateFVScale() {
   fvSection.style.zoom = String(scale);
 }
 
-function updateSectionScale() {
-  const sections = document.querySelectorAll(
-    ".p-ourStatement, .p-featureProjects, .p-ourService"
-  );
-
-  sections.forEach((section) => {
-    section.style.zoom = "";
-  });
-}
 
 /* 初期実行 */
 updateFVScale();
@@ -359,17 +350,34 @@ window.addEventListener("resize", updateFVScale);
 ===================================== */
 function updateSectionScale() {
   const sections = document.querySelectorAll(
-    ".p-ourStatement, .p-featureProjects, .p-ourService"
+    ".p-ourStatement, .p-featureProjects, .p-ourService, .p-journalContents"
   );
 
-  // セクション個別の zoom は中央配置（margin: 0 auto）やはみ出しの原因になるため解除
+  const baseWidth = 768;
+  const viewportWidth = document.documentElement.clientWidth;
+
   sections.forEach((section) => {
-    section.style.zoom = "";
+    const isJournal = section.classList.contains("p-journalContents");
+
+    if (viewportWidth > baseWidth) {
+      section.style.zoom = "";
+      section.style.width = "";
+      section.style.maxWidth = "";
+      return;
+    }
+
+    const scale = viewportWidth / baseWidth;
+    section.style.zoom = String(scale);
+
+    if (isJournal) {
+      section.style.width = "";
+      section.style.maxWidth = "";
+    } else {
+      section.style.width = `${baseWidth}px`;
+      section.style.maxWidth = "none";
+    }
   });
 }
 
-// 初期実行
 updateSectionScale();
-
-// 画面幅変更時
 window.addEventListener("resize", updateSectionScale);

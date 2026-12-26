@@ -1102,7 +1102,7 @@ body{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: calc(100% - 80px);
+    width: calc(100% - 40px);
     z-index: 1002;
   }
 
@@ -1250,8 +1250,12 @@ body{
   }
 
   .p-ourService {
-    margin: 0 100px;;
+    margin: 0;
   } 
+
+  .p-ourStatement {
+    margin: 0;
+  }
 
   .p-ourStatement__inner,
   .p-featureProjects__upperLayer,
@@ -1261,6 +1265,10 @@ body{
     flex-direction:column;
     align-items:flex-start;
     gap:40px;
+  }
+
+  .p-featureProjects {
+  margin: 0;
   }
 
   .p-featureProjects__guidance {
@@ -1300,14 +1308,6 @@ body{
 
   .p-ourService__lowerLayer {
     margin-top: 50px;
-  }
-
-  .p-journalContents {
-    width: 100%;
-    max-width: 100%;
-    margin: 60px auto 0;
-    padding: 0 20px;
-    box-sizing: border-box;
   }
 
   .p-main__illustration {
@@ -1454,16 +1454,26 @@ body{
     margin: 48px auto 0;
   }
 
-  .l-page .p-ourStatement,
-  .l-page .p-featureProjects,
-  .l-page .p-ourService {
+  .l-page .p-journalContents {
+    max-width: none;
+    margin: 60px auto 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .l-page .p-journalContents__marquee,
+  .l-page .p-journalContents__box,
+  .l-page .p-journalContents__item,
+  .l-page .p-journalContents__scroll {
     width: 100%;
     max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 20px;
-    padding-right: 20px;
+    margin-left: 0;
+    margin-right: 0;
     box-sizing: border-box;
+  }
+
+  .l-page .p-journalContents__card p {
+    max-width: 100%;
   }
 
   /* 720px固定などの子要素を解除 */
@@ -1481,7 +1491,7 @@ body{
   .l-page .p-ourService__mainText,
   .l-page .p-ourService__item {
     width: 100%;
-    max-width: 350px;
+    max-width: 100%;
     min-width: 0;
     margin-left: 0;
     margin-right: 0;
@@ -1520,12 +1530,75 @@ body{
     font-size: 11px;
   }
 
-    .p-ourStatement__subject .fade-up,
-    .p-featureProjects__subject .fade-up,
-    .p-ourService__subject .fade-up {
-        margin-left: 0;
-    }
-  
+  .p-ourStatement__subject .fade-up,
+  .p-featureProjects__subject .fade-up,
+  .p-ourService__subject .fade-up {
+    margin-left: 0;
+  }
 
+  .p-journalContents {
+    width: 350px;
+    max-width: 100%;
+    margin: 60px auto 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .p-journalContents__marqueeText {
+    font-size: 12px;
+  }
+
+  .p-journalContents__box {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .p-journalContents__logo {
+    width: auto;
+    max-width: 220px;
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+  .p-journalContents__post {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .p-journalContents__card {
+    flex: 0 0 82%;
+    max-width: 82%;
+    scroll-snap-align: start;
+  }
+
+  .p-journalContents__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .p-journalContents__card p {
+    width: 100%;
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .p-journalContents__other {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .p-journalContents__control button {
+    background-color: #fff;
+  }
 }
 
