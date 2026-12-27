@@ -1,29 +1,45 @@
-// footer内のマウスをアイコンが追従する
-const footer = document.querySelector('.l-footer');
-const magnetic = footer?.querySelector('.p-footer__magnetic');
+/* =====================================
+   Header: Hamburger Menu
+===================================== */
+const menuButton = document.querySelector('.js-header__menuButton');
+const hamburgerContent = document.querySelector('.p-header__hamburgerContent');
 
-if (footer && magnetic) {
-  footer.addEventListener('mousemove', (e) => {
-    const rect = magnetic.getBoundingClientRect();
+if (menuButton && hamburgerContent) {
+  // メニューの開閉処理
+  const closeMenu = () => {
+    menuButton.classList.remove('is-active');
+    hamburgerContent.classList.remove('is-active');
+    // 背景側のスクロールを解除
+    document.body.classList.remove('is-menuOpen');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'メニューを開く');
+  };
 
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-
-    // マウスと要素の中心との距離を計算
-    const deltaX = (e.clientX - centerX) * 5.0;
-    const deltaY = (e.clientY - centerY) * 5.0;
-
-    magnetic.style.transform =
-      `translate(${deltaX}px, ${deltaY}px)`;
+  menuButton.addEventListener('click', () => {
+    const isActive = menuButton.classList.toggle('is-active');
+    hamburgerContent.classList.toggle('is-active', isActive);
+    // メニュー展開中は背景側のスクロールを禁止
+    document.body.classList.toggle('is-menuOpen', isActive);
+    menuButton.setAttribute('aria-expanded', isActive);
+    menuButton.setAttribute(
+      'aria-label',
+      isActive ? 'メニューを閉じる' : 'メニューを開く'
+    );
   });
 
-  footer.addEventListener('mouseleave', () => {
-    magnetic.style.transform = 'translate(0, 0)';
+  // Escapeキーでメニューを閉じる
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeMenu();
+    }
   });
 }
 
-// 時刻表示
+/* =====================================
+   Common: Clock (.p-dayAria__timeClock)
+===================================== */
 const clocks = document.querySelectorAll('.p-dayAria__timeClock');
+
 function updateClock() {
   const now = new Date();
   const h = String(now.getHours()).padStart(2, '0');
@@ -35,68 +51,16 @@ function updateClock() {
     clock.textContent = currentTime;
   });
 }
+
 updateClock();
 setInterval(updateClock, 1000);
 
-
-// p-main__bodySectionの自動切り替えアニメーション
-document.addEventListener("DOMContentLoaded", () => {
-  const guidanceItems = document.querySelectorAll(
-    ".p-featureProjects__guidance > div"
-  );
-  const imageItems = document.querySelectorAll(
-    ".p-featureProjects__image--slider > .p-featureProjects__image--slide"
-  );
-  if (
-    guidanceItems.length === 0 ||
-    guidanceItems.length !== imageItems.length
-  ) {
-    console.error("テキストと画像の数が一致していません");
-    return;
-  }
-
-  let currentIndex = 0;
-  let imageIndex = 0;
-
-  // 初期状態
-  guidanceItems.forEach((item, index) => {
-    item.classList.toggle("is-active", index === 0);
-  });
-  imageItems.forEach((item) => {
-    item.classList.remove("is-removed");
-  });
-
-  function changeSlide() {
-
-    // テキスト切り替え
-    guidanceItems[currentIndex].classList.remove("is-active");
-    currentIndex = (currentIndex + 1) % guidanceItems.length;
-    guidanceItems[currentIndex].classList.add("is-active");
-
-    // 画像を①→②→③の順番に消す
-    const targetItem = imageItems[imageIndex];
-    targetItem.classList.add("is-removed");
-    imageIndex++;
-
-    // 3枚すべて消えたら再表示
-    if (imageIndex >= imageItems.length) {
-      setTimeout(() => {
-        imageItems.forEach((item) => {
-          item.classList.remove("is-removed");
-        });
-        imageIndex = 0;
-      }, 1000);
-    }
-  }
-
-  setInterval(changeSlide, 5000);
-});
-
-
+/* =====================================
+   Main: Brand Logo Animation
+===================================== */
 const logo = document.querySelector('.p-brandLogo__svg');
 
 if (logo) {
-
   // S・U・I のグループ
   const group1 = {
     S: logo.querySelector('#letter-S'),
@@ -123,7 +87,7 @@ if (logo) {
 
   // 全文字を黒に戻す
   const resetColor = () => {
-    [...Object.values(group1), ...Object.values(group2)].forEach(letter => {
+    [...Object.values(group1), ...Object.values(group2)].forEach((letter) => {
       if (letter) {
         letter.style.fill = '#000000';
       }
@@ -133,7 +97,6 @@ if (logo) {
   // S・U・I の色を変更
   const changeGroup1 = () => {
     resetColor();
-
     Object.entries(group1).forEach(([letter, element]) => {
       if (element) {
         element.style.fill = colors[letter];
@@ -144,7 +107,6 @@ if (logo) {
   // T・D・O の色を変更
   const changeGroup2 = () => {
     resetColor();
-
     Object.entries(group2).forEach(([letter, element]) => {
       if (element) {
         element.style.fill = colors[letter];
@@ -164,34 +126,92 @@ if (logo) {
   // 1秒ごとにアニメーションを切り替える
   setInterval(() => {
     currentIndex = (currentIndex + 1) % animationPatterns.length;
-
     animationPatterns[currentIndex]();
-
   }, 2000);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const targets = document.querySelectorAll(".fade-up");
+/* =====================================
+   Main: Fade Up Observer
+===================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const targets = document.querySelectorAll('.fade-up');
 
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
+        entry.target.classList.add('is-visible');
         obs.unobserve(entry.target);
       }
     });
   }, {
     // 画面の下端から15%ほど入ったタイミングで発火
-    rootMargin: "0px 0px -15% 0px"
+    rootMargin: '0px 0px -15% 0px'
   });
 
   targets.forEach((target) => observer.observe(target));
 });
 
+/* =====================================
+   Main: Feature projects Auto Slide
+===================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const guidanceItems = document.querySelectorAll(
+    '.p-featureProjects__guidance > div'
+  );
+  const imageItems = document.querySelectorAll(
+    '.p-featureProjects__image--slider > .p-featureProjects__image--slide'
+  );
+
+  if (
+    guidanceItems.length === 0 ||
+    guidanceItems.length !== imageItems.length
+  ) {
+    console.error('テキストと画像の数が一致していません');
+    return;
+  }
+
+  let currentIndex = 0;
+  let imageIndex = 0;
+
+  // 初期状態
+  guidanceItems.forEach((item, index) => {
+    item.classList.toggle('is-active', index === 0);
+  });
+  imageItems.forEach((item) => {
+    item.classList.remove('is-removed');
+  });
+
+  function changeSlide() {
+    // テキスト切り替え
+    guidanceItems[currentIndex].classList.remove('is-active');
+    currentIndex = (currentIndex + 1) % guidanceItems.length;
+    guidanceItems[currentIndex].classList.add('is-active');
+
+    // 画像を①→②→③の順番に消す
+    const targetItem = imageItems[imageIndex];
+    targetItem.classList.add('is-removed');
+    imageIndex++;
+
+    // 3枚すべて消えたら再表示
+    if (imageIndex >= imageItems.length) {
+      setTimeout(() => {
+        imageItems.forEach((item) => {
+          item.classList.remove('is-removed');
+        });
+        imageIndex = 0;
+      }, 1000);
+    }
+  }
+
+  setInterval(changeSlide, 5000);
+});
+
+/* =====================================
+   Main: Journal Contents Carousel
+===================================== */
 const scrollBox = document.getElementById('scroll-box');
 const prevBtn = document.getElementById('prevPage');
 const nextBtn = document.getElementById('nextPage');
-
 const step = 368;
 
 prevBtn.addEventListener('click', () => {
@@ -202,83 +222,55 @@ nextBtn.addEventListener('click', () => {
   scrollBox.scrollBy({ left: step, behavior: 'smooth' });
 });
 
-// Hamburger Menu
+/* =====================================
+   Footer: Magnetic Icon
+===================================== */
+const footer = document.querySelector('.l-footer');
+const magnetic = footer?.querySelector('.p-footer__magnetic');
 
-const menuButton = document.querySelector(
-  '.js-header__menuButton'
-);
+if (footer && magnetic) {
+  footer.addEventListener('mousemove', (e) => {
+    const rect = magnetic.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
 
-const hamburgerContent = document.querySelector(
-  '.p-header__hamburgerContent'
-);
+    // マウスと要素の中心との距離を計算
+    const deltaX = (e.clientX - centerX) * 5.0;
+    const deltaY = (e.clientY - centerY) * 5.0;
 
-if (menuButton && hamburgerContent) {
-
-  // メニューの開閉処理
-  const closeMenu = () => {
-    menuButton.classList.remove('is-active');
-    hamburgerContent.classList.remove('is-active');
-
-    // 背景側のスクロールを解除
-    document.body.classList.remove('is-menuOpen');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'メニューを開く');
-  };
-
-  menuButton.addEventListener('click', () => {
-
-    const isActive = menuButton.classList.toggle('is-active');
-
-    hamburgerContent.classList.toggle('is-active', isActive);
-
-    // メニュー展開中は背景側のスクロールを禁止
-    document.body.classList.toggle('is-menuOpen', isActive);
-
-    menuButton.setAttribute('aria-expanded', isActive);
-
-    menuButton.setAttribute(
-      'aria-label',
-      isActive ? 'メニューを閉じる' : 'メニューを開く'
-    );
-
+    magnetic.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
   });
 
-  // Escapeキーでメニューを閉じる
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closeMenu();
-    }
-
+  footer.addEventListener('mouseleave', () => {
+    magnetic.style.transform = 'translate(0, 0)';
   });
-
 }
 
-
+/* =====================================
+   Responsive Scaling: Page
+===================================== */
 // PCレイアウトの基準幅
 const baseWidth = 1600;
 
 function updatePageScale() {
-
-  const page = document.querySelector(".l-page");
-
+  const page = document.querySelector('.l-page');
   if (!page) return;
 
   const windowWidth = window.innerWidth;
 
   // 画面幅いっぱいに広げる要素
   const fullWidthElements = document.querySelectorAll(
-    ".p-main__belt, .p-main__illustration"
+    '.p-main__belt, .p-main__illustration'
   );
 
   // 768px以下はスマートフォン表示
   if (windowWidth <= 768) {
-
-    page.style.zoom = "1";
+    page.style.zoom = '1';
 
     fullWidthElements.forEach((element) => {
-      element.style.width = "";
-      element.style.marginLeft = "";
-      element.style.marginRight = "";
+      element.style.width = '';
+      element.style.marginLeft = '';
+      element.style.marginRight = '';
     });
 
     return;
@@ -286,7 +278,6 @@ function updatePageScale() {
 
   // PCレイアウト全体の縮小率
   const scale = Math.min(windowWidth / baseWidth, 1);
-
   page.style.zoom = scale;
 
   // zoom後の表示幅が画面幅と一致するように計算
@@ -296,30 +287,21 @@ function updatePageScale() {
   const offset = (baseWidth - fullWidth) / 2;
 
   fullWidthElements.forEach((element) => {
-
     element.style.width = `${fullWidth}px`;
-
     element.style.marginLeft = `${offset}px`;
-
-    element.style.marginRight = "0";
-
+    element.style.marginRight = '0';
   });
 }
 
-// 初期実行
 updatePageScale();
-
-// 画面幅変更時に再計算
-window.addEventListener("resize", updatePageScale);
-
+window.addEventListener('resize', updatePageScale);
 
 /* =====================================
-   FV Responsive Scaling
+   Responsive Scaling: FV
 ===================================== */
-
 function updateFVScale() {
-  const fvSection = document.querySelector(".p-main__fvSection");
-  const logoSection = document.querySelector(".p-main__logoSection");
+  const fvSection = document.querySelector('.p-main__fvSection');
+  const logoSection = document.querySelector('.p-main__logoSection');
 
   if (!fvSection || !logoSection) return;
 
@@ -327,10 +309,10 @@ function updateFVScale() {
   const viewportWidth = document.documentElement.clientWidth;
 
   // ロゴはCSS側で比率維持縮小させるためzoomを解除
-  logoSection.style.zoom = "";
+  logoSection.style.zoom = '';
 
   if (viewportWidth > 768) {
-    fvSection.style.zoom = "";
+    fvSection.style.zoom = '';
     return;
   }
 
@@ -338,31 +320,27 @@ function updateFVScale() {
   fvSection.style.zoom = String(scale);
 }
 
-
-/* 初期実行 */
 updateFVScale();
-
-/* 画面幅変更時 */
-window.addEventListener("resize", updateFVScale);
+window.addEventListener('resize', updateFVScale);
 
 /* =====================================
-   Responsive Section Scaling
+   Responsive Scaling: Sections
 ===================================== */
 function updateSectionScale() {
   const sections = document.querySelectorAll(
-    ".p-ourStatement, .p-featureProjects, .p-ourService, .p-journalContents"
+    '.p-ourStatement, .p-featureProjects, .p-ourService, .p-journalContents'
   );
 
   const baseWidth = 768;
   const viewportWidth = document.documentElement.clientWidth;
 
   sections.forEach((section) => {
-    const isJournal = section.classList.contains("p-journalContents");
+    const isJournal = section.classList.contains('p-journalContents');
 
     if (viewportWidth > baseWidth) {
-      section.style.zoom = "";
-      section.style.width = "";
-      section.style.maxWidth = "";
+      section.style.zoom = '';
+      section.style.width = '';
+      section.style.maxWidth = '';
       return;
     }
 
@@ -370,14 +348,14 @@ function updateSectionScale() {
     section.style.zoom = String(scale);
 
     if (isJournal) {
-      section.style.width = "";
-      section.style.maxWidth = "";
+      section.style.width = '';
+      section.style.maxWidth = '';
     } else {
       section.style.width = `${baseWidth}px`;
-      section.style.maxWidth = "none";
+      section.style.maxWidth = 'none';
     }
   });
 }
 
 updateSectionScale();
-window.addEventListener("resize", updateSectionScale);
+window.addEventListener('resize', updateSectionScale);
